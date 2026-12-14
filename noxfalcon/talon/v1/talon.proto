@@ -21,6 +21,7 @@ message TalonFrame {
     ExecuteShellRequest execute_shell_request = 20;
     ExecuteShellResult execute_shell_result = 21;
     ExecuteShellOutputChunk execute_shell_output_chunk = 22;
+    CancelTaskRequest cancel_task_request = 23;
   }
 }
 
@@ -66,4 +67,9 @@ message ExecuteShellOutputChunk {
   ShellOutputStream stream = 2;
   string data = 3;
   int64 seq = 4;
+}
+
+// CancelTaskRequest 由 engine 下发给 talon 请求中止正在执行的任务。
+message CancelTaskRequest {
+  string task_id = 1;
 }
