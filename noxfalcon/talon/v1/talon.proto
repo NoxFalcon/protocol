@@ -18,6 +18,8 @@ message TalonFrame {
   oneof payload {
     Heartbeat heartbeat = 10;
     HeartbeatAck heartbeat_ack = 11;
+    ExecuteShellRequest execute_shell_request = 20;
+    ExecuteShellResult execute_shell_result = 21;
   }
 }
 
@@ -31,4 +33,21 @@ message Heartbeat {
 // HeartbeatAck 为 engine 对心跳帧的确认响应。
 message HeartbeatAck {
   int64 server_time = 1;
+}
+
+// ExecuteShellRequest 由 engine 下发给 talon 执行 Shell 脚本。
+message ExecuteShellRequest {
+  string task_id = 1;
+  string script = 2;
+  int32 timeout_seconds = 3;
+}
+
+// ExecuteShellResult 由 talon 回传 Shell 脚本执行结果。
+message ExecuteShellResult {
+  string task_id = 1;
+  int32 exit_code = 2;
+  string stdout = 3;
+  string stderr = 4;
+  string error = 5;
+  int64 finished_at = 6;
 }
