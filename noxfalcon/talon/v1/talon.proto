@@ -44,6 +44,7 @@ message ExecuteShellRequest {
   string task_id = 1;
   string script = 2;
   int32 timeout_seconds = 3;
+  string working_dir = 4;
 }
 
 // ExecuteShellResult 由 talon 回传 Shell 脚本执行结果。
