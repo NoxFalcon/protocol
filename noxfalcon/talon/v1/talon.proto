@@ -22,6 +22,8 @@ message TalonFrame {
     ExecuteShellResult execute_shell_result = 21;
     ExecuteShellOutputChunk execute_shell_output_chunk = 22;
     CancelTaskRequest cancel_task_request = 23;
+    PrepareWorkspaceRequest prepare_workspace_request = 24;
+    PrepareWorkspaceResult prepare_workspace_result = 25;
   }
 }
 
@@ -72,4 +74,17 @@ message ExecuteShellOutputChunk {
 // CancelTaskRequest 由 engine 下发给 talon 请求中止正在执行的任务。
 message CancelTaskRequest {
   string task_id = 1;
+}
+
+// PrepareWorkspaceRequest 由 engine 下发给 talon 预先分配流水线工作目录。
+message PrepareWorkspaceRequest {
+  string request_id = 1;
+  string pipeline_id = 2;
+}
+
+// PrepareWorkspaceResult 由 talon 回传工作目录预分配结果。
+message PrepareWorkspaceResult {
+  string request_id = 1;
+  string workspace_path = 2;
+  string error = 3;
 }
